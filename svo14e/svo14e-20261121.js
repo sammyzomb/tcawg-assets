@@ -308,31 +308,46 @@ n: hn, bar: sc.querySelector('.svo-hud__bar i'), last: -1, x: 0, t: 0, p: 0 };
 var NEXT = { 'svo-l1': ['下一場', '莫斯科河畔，一座白色尖頂教堂'], 'svo-l2': ['下一場', '千年白石古城，弗拉基米爾與蘇茲達爾'], 'svo-l3': ['下一場', '伏爾加河畔的雅羅斯拉夫'],
 'svo-l4': ['下一場', '藍底金星圓頂的聖三一修道院'], 'svo-l5': ['下一場', '俄羅斯的發源地，大諾夫哥羅德'], 'svo-l6': ['下一場', '北方首都，聖彼得堡'],
 'svo-l7': ['最裡面的一層', '葉卡捷琳娜宮與琥珀廳'], 'svo-l8': ['接下來', '這趟住在哪裡'] };
+var PK = { 'svo-l1': ['整點鐘聲', '紅場全景', '地鐵與市集等三處'], 'svo-l2': ['莊園與河畔', '木造宮殿等三處'], 'svo-l3': ['藍底金星圓頂', '凱旋門等三處'],
+'svo-l4': ['壁畫與城牆', '兩河交會處等三處'], 'svo-l5': ['繽紛圓頂', '套娃彩繪 DIY', '修道院門樓等三處'], 'svo-l6': ['聖索菲亞大教堂', '千年紀念碑等三處'],
+'svo-l7': ['約旦階梯', '郊外皇家宮殿', '市區三景', '郊外三景'], 'svo-l8': ['琥珀廳', '琥珀廳的故事', '金色長廊', '宮殿與園林'] };
+var tgo = function (sc, j, sm) { scrollTo({ top: sc.getBoundingClientRect().top + scrollY + j * innerHeight, behavior: sm && !still ? 'smooth' : 'auto' }); };
 Q('.svo-scene').forEach(function (sc) {
 var sh = [].slice.call(sc.querySelectorAll('.svo-shot')), more = sh.slice(2), tx = sh[1] && sh[1].querySelector('.svo-shot__tx');
 var nx = NEXT[sc.id], np;
-if (nx) {
-np = document.createElement('p'); np.className = 'svo-next';
-np.innerHTML = '<span>' + nx[0] + '</span>' + nx[1];
-var lt = (more.length ? tx : sh[sh.length - 1].querySelector('.svo-shot__tx'));
-if (lt) lt.appendChild(np);
+if (nx) { np = document.createElement('p'); np.className = 'svo-next'; np.innerHTML = '<span>' + nx[0] + '</span>' + nx[1]; }
+var last = function () { var v = sh.filter(function (x) { return !x.classList.contains('svo-shot--more'); }); return v; };
+var putNext = function () { var v = last(), lx = v[v.length - 1].querySelector('.svo-shot__tx'); if (np && lx) lx.appendChild(np); };
+if (sc.id == 'svo-l9' || !more.length || !tx) { putNext(); return; }
+var pkl = PK[sc.id] || [], box = document.createElement('div');
+box.className = 'svo-pk'; box.innerHTML = '<p class="svo-pk__h">這一場還有</p>';
+var re = function () {
+var v = last(); sc.style.setProperty('--k', v.length);
+for (var i = 0; i < scenes.length; i++) if (scenes[i].el == sc) { var ox = scenes[i].x; scenes[i] = mk(sc); scenes[i].x = Math.min(ox, v.length - 1); }
+putNext(); kick(); return v;
+};
+more.forEach(function (s, i) {
+var b = document.createElement('button'), c = document.createElement('button'), stx = s.querySelector('.svo-shot__tx');
+b.type = 'button'; b.className = 'svo-pk__b'; b.setAttribute('aria-expanded', 'false');
+b.innerHTML = '<i aria-hidden="true"></i>' + (pkl[i] || '畫面 ' + (i + 3)) + (s.querySelector('video,.svo-vmw') ? '<small>影片</small>' : '');
+c.type = 'button'; c.className = 'svo-pk__x'; c.innerHTML = '<i aria-hidden="true"></i>收起這段';
+if (stx) stx.appendChild(c);
+var set = function (op, fromShot) {
+s.classList[op ? 'remove' : 'add']('svo-shot--more'); b.setAttribute('aria-expanded', op ? 'true' : 'false');
+if (!op) {
+var v = s.querySelector('video,.svo-vmw'); if (v && v.pause) v.pause();
+var sb = s.querySelector('.svo-snd[aria-pressed="true"]'); if (sb) snd(sb, false);
 }
-if (sc.id == 'svo-l9' || !more.length || !tx) return;
-var k0 = sc.style.getPropertyValue('--k'), b = document.createElement('button');
-more.forEach(function (s) { s.classList.add('svo-shot--more'); });
-sc.style.setProperty('--k', 2);
-b.type = 'button'; b.className = 'svo-more'; b.setAttribute('aria-expanded', 'false');
-b.innerHTML = '看更多<small>還有 ' + more.length + ' 個畫面</small>';
-b.addEventListener('click', function () {
-more.forEach(function (s) { s.classList.remove('svo-shot--more'); });
-sc.style.setProperty('--k', k0);
-for (var i = 0; i < scenes.length; i++) if (scenes[i].el == sc) { scenes[i] = mk(sc); scenes[i].x = 1; }
-b.remove();
-var lx = more[more.length - 1].querySelector('.svo-shot__tx'); if (np && lx) lx.appendChild(np);   // 預告移到最後一個畫面
-kick();
-if (!still && sc.getBoundingClientRect().bottom > 0) scrollBy({ top: innerHeight * .9, behavior: 'smooth' });
+var vis = re();
+tgo(sc, op ? vis.indexOf(s) : 1, op);
+if (fromShot) b.focus({ preventScroll: true });
+};
+b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') != 'true'); });
+c.addEventListener('click', function () { set(false, 1); });
+s.classList.add('svo-shot--more'); box.appendChild(b);
 });
-tx.insertBefore(b, np && np.parentNode == tx ? np : null);
+sc.style.setProperty('--k', 2);
+tx.appendChild(box); putNext();
 });
 var scenes = Q('.svo-scene').map(mk);
 var measure = function () {
@@ -439,8 +454,14 @@ var b = document.createElement('button');
 b.type = 'button'; b.className = 'svo-more svo-more--lt'; b.setAttribute('aria-expanded', 'false');
 b.innerHTML = label + '<small>還有 ' + hid.length + ' 支</small>';
 b.addEventListener('click', function () {
-hid.forEach(function (li) { li.classList.remove('svo-fold-x'); });
-var f = hid[0].querySelector('a,button'); b.remove(); if (f) f.focus({ preventScroll: true });
+var op = b.getAttribute('aria-expanded') != 'true', y0 = b.getBoundingClientRect().top;
+hid.forEach(function (li) {
+li.classList[op ? 'remove' : 'add']('svo-fold-x');
+if (!op) { var v = li.querySelector('video,.svo-vmw'); if (v && v.pause) v.pause(); var sb = li.querySelector('.svo-snd[aria-pressed="true"]'); if (sb) snd(sb, false); }
+});
+b.setAttribute('aria-expanded', op ? 'true' : 'false');
+b.innerHTML = op ? '收起<small>只看精選</small>' : label + '<small>還有 ' + hid.length + ' 支</small>';
+if (!op) scrollBy(0, b.getBoundingClientRect().top - y0);   // 收起後按鈕留在原位，畫面不會突然跳走
 });
 ul.parentNode.insertBefore(b, ul.nextSibling);
 };
