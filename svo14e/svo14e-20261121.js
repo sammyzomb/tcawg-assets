@@ -31,7 +31,7 @@ if (!mob || !window.IntersectionObserver) return fn();
 var o = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { o.disconnect(); fn(); } }, { rootMargin: '120% 100%' });
 o.observe(el);
 };
-var topT = -1, botT = -1, mW = 0;
+var topT = -1, botT = -1, mW = 0, lay2 = 0;
 var probe = function (y, bottom) {
 var el = document.elementFromPoint(innerWidth / 2, y), t = 0;
 if (!el || R.contains(el)) return -1;
@@ -44,15 +44,15 @@ return t > innerHeight / 3 ? 0 : t;
 };
 var measureTop = function () {
 if (!mob) return;
-if (mW != innerWidth) { mW = innerWidth; topT = botT = -1; }
+if (mW != innerWidth) { mW = innerWidth; topT = botT = -1; lay2 = 0; }
 var a = 0, y = 4, q;
-for (var n = 0; n < 3; n++) { q = probe(y); if (q <= a) break; a = q; y = a + 2; }
+for (var n = 0; n < 3; n++) { q = probe(y); if (q <= a) break; a = q; y = a + 8; if (n) lay2 = 1; }
 if (a > topT) { topT = a; R.style.setProperty('--svo-top', a + 'px'); }
 if (botT <= 0) { var b = probe(innerHeight - 4, 1); if (b > 0) { botT = b; R.style.setProperty('--svo-bot', b + 'px'); } }
 };
 if (mob) {
 measureTop(); addEventListener('load', measureTop); addEventListener('resize', measureTop);
-var mt, mn = 0; addEventListener('scroll', function () { if (mn > 40 || mt) return; mt = setTimeout(function () { mt = 0; if (!(topT > 0 && botT > 0)) mn++; else mn += 2; measureTop(); }, 400); }, { passive: true });
+var mt, mn = 0; addEventListener('scroll', function () { if (lay2 || mn > 300 || mt) return; mt = setTimeout(function () { mt = 0; mn++; measureTop(); }, 400); }, { passive: true });
 }
 Q('video[data-po]').forEach(function (v) { var u = (tall() && v.dataset.pp) || v.dataset.po; later(v, function () { v.poster = u; }); });
 var VM = {"v02":["1249959874",426,240],"v01":["1249959875",240,300],"v02p":["1249959877",240,426],"v00":["1249959878",426,240],"v03p":["1249959924",240,426],"v03":["1249959925",426,240],"v04p":["1249959926",240,426],"v04":["1249959927",426,240],"v06p":["1249959953",240,426],"v06":["1249959954",426,240],"v07p":["1249959981",240,426],"v07":["1249959982",1280,720],"v09":["1249960011",426,240],"v09p":["1249960013",240,426],"v10p":["1249960014",240,426],"v10":["1249960016",426,240],"v11":["1249960032",426,240],"v11p":["1249960033",240,426],"v12":["1249960038",426,240],"v12p":["1249960042",240,426],"v13":["1249960047",426,240],"v13p":["1249960055",240,300],"v20":["1249960062",240,320],"v21":["1249960065",240,320],"v22":["1249960086",240,320],"v23":["1249960103",240,320],"v24":["1249960106",240,320],"v25":["1249960108",240,320],"v26":["1249960129",240,320],"v27":["1249960150",240,320],"v28":["1249960153",240,320],"v29":["1249960166",240,320],"v30":["1249960183",240,320],"v31":["1249960190",240,320],"v14":["1249591159",240,240],"v39":["1250211658",240,320],"v32":["1250217806",240,320],"v33":["1250217807",240,320],"v35":["1250217808",240,320],"v34":["1250217809",240,320],"v36":["1250217821",240,320],"v38":["1250217823",288,240],"v08":["1250537924",426,240],"v08p":["1250537928",240,426],"v05":["1250537926",426,240],"v05p":["1250537925",240,426]}, VO = 'https://player.vimeo.com';
