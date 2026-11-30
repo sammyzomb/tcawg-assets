@@ -299,11 +299,42 @@ hgSet(0);
 }
 var hero = G('.svo-hero'), gate = G('.svo-gate'), art = gate && gate.querySelector('.art'), ta = G('.svo-hero__a'), tb = G('.svo-hero__b');
 var hp = 0, ht = 0;
-var scenes = Q('.svo-scene').map(function (sc) {
-var shots = [].slice.call(sc.querySelectorAll('.svo-shot'));
+var mk = function (sc) {
+var shots = [].slice.call(sc.querySelectorAll('.svo-shot:not(.svo-shot--more)'));
+var hn = sc.querySelector('.svo-hud b'); if (hn && hn.nextSibling) hn.nextSibling.nodeValue = ' / ' + shots.length;
 return { el: sc, shots: shots, img: shots.map(function (s) { return s.querySelector(':scope>img,:scope>video,:scope>.svo-vmw,:scope>.svo-gal'); }), tx: shots.map(function (s) { return s.querySelector('.svo-shot__tx'); }),
-n: sc.querySelector('.svo-hud b'), bar: sc.querySelector('.svo-hud__bar i'), last: -1, x: 0, t: 0, p: 0 };
+n: hn, bar: sc.querySelector('.svo-hud__bar i'), last: -1, x: 0, t: 0, p: 0 };
+};
+var NEXT = { 'svo-l1': ['下一場', '莫斯科河畔，一座白色尖頂教堂'], 'svo-l2': ['下一場', '千年白石古城，弗拉基米爾與蘇茲達爾'], 'svo-l3': ['下一場', '伏爾加河畔的雅羅斯拉夫'],
+'svo-l4': ['下一場', '藍底金星圓頂的聖三一修道院'], 'svo-l5': ['下一場', '俄羅斯的發源地，大諾夫哥羅德'], 'svo-l6': ['下一場', '北方首都，聖彼得堡'],
+'svo-l7': ['最裡面的一層', '葉卡捷琳娜宮與琥珀廳'], 'svo-l8': ['接下來', '這趟住在哪裡'] };
+Q('.svo-scene').forEach(function (sc) {
+var sh = [].slice.call(sc.querySelectorAll('.svo-shot')), more = sh.slice(2), tx = sh[1] && sh[1].querySelector('.svo-shot__tx');
+var nx = NEXT[sc.id], np;
+if (nx) {
+np = document.createElement('p'); np.className = 'svo-next';
+np.innerHTML = '<span>' + nx[0] + '</span>' + nx[1];
+var lt = (more.length ? tx : sh[sh.length - 1].querySelector('.svo-shot__tx'));
+if (lt) lt.appendChild(np);
+}
+if (sc.id == 'svo-l9' || !more.length || !tx) return;
+var k0 = sc.style.getPropertyValue('--k'), b = document.createElement('button');
+more.forEach(function (s) { s.classList.add('svo-shot--more'); });
+sc.style.setProperty('--k', 2);
+b.type = 'button'; b.className = 'svo-more'; b.setAttribute('aria-expanded', 'false');
+b.innerHTML = '看更多<small>還有 ' + more.length + ' 個畫面</small>';
+b.addEventListener('click', function () {
+more.forEach(function (s) { s.classList.remove('svo-shot--more'); });
+sc.style.setProperty('--k', k0);
+for (var i = 0; i < scenes.length; i++) if (scenes[i].el == sc) { scenes[i] = mk(sc); scenes[i].x = 1; }
+b.remove();
+var lx = more[more.length - 1].querySelector('.svo-shot__tx'); if (np && lx) lx.appendChild(np);   // 預告移到最後一個畫面
+kick();
+if (!still && sc.getBoundingClientRect().bottom > 0) scrollBy({ top: innerHeight * .9, behavior: 'smooth' });
 });
+tx.insertBefore(b, np && np.parentNode == tx ? np : null);
+});
+var scenes = Q('.svo-scene').map(mk);
 var measure = function () {
 var vh = innerHeight, r;
 if (hero) { r = hero.getBoundingClientRect(); if (r.height > vh) ht = cl(-r.top / (r.height - vh)); }
@@ -398,6 +429,24 @@ t.textContent = c[2]; a.appendChild(t); li.appendChild(a); ul.appendChild(li);
 li._lb = { id: c[0], title: c[2], t: c[3] };
 });
 });
+var CREW_TOP = ['v26', 'v24', 'v27', 'v20'];   // 領隊講解先放：紅場、莫斯科地鐵、冬宮聖喬治廳、葉卡捷琳娜宮
+var fold = function (ul, keep, label) {
+if (!ul) return;
+var hid = [].slice.call(ul.children).filter(function (li, i) { return !keep(li, i); });
+if (!hid.length) return;
+hid.forEach(function (li) { li.classList.add('svo-fold-x'); });
+var b = document.createElement('button');
+b.type = 'button'; b.className = 'svo-more svo-more--lt'; b.setAttribute('aria-expanded', 'false');
+b.innerHTML = label + '<small>還有 ' + hid.length + ' 支</small>';
+b.addEventListener('click', function () {
+hid.forEach(function (li) { li.classList.remove('svo-fold-x'); });
+var f = hid[0].querySelector('a,button'); b.remove(); if (f) f.focus({ preventScroll: true });
+});
+ul.parentNode.insertBefore(b, ul.nextSibling);
+};
+fold(G('.svo-crew__l:not(.svo-crew__l--f)'), function (li) { return li._c && CREW_TOP.indexOf(li._c[0]) >= 0; }, '看全部領隊講解');
+fold(G('.svo-crew__l--f'), function () { return false; }, '看旅途花絮影片');
+fold(G('.svo-vm .svo-yt__l'), function (li, i) { return i < 3; }, '看更多影片');
 var TEL = [['台北', '02-7741-5198', '+886277415198'], ['台中', '04-3509-3955', '+886435093955'], ['高雄', '07-9735-398', '+88679735398']];
 var root = document.getElementById('svo14e') || document.body, qk = document.createElement('nav');
 qk.className = 'svo-quick'; qk.setAttribute('aria-label', '快速聯絡與工具');
