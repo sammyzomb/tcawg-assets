@@ -104,6 +104,11 @@ document.querySelectorAll('.vh img[loading]').forEach(function (i) { i.loading =
 }
 if (document.getElementById('travel-print') || /[?&]action=print/.test(location.search)) prepPrint();
 addEventListener('beforeprint', prepPrint);
+var hangs = [].slice.call(document.querySelectorAll('.qe'));
+function bleed() {
+hangs.forEach(function (h) { var l = h.getBoundingClientRect().left; h.style.setProperty('--bleed', Math.max(0, Math.round(l)) + 'px'); });
+}
+if (hangs.length) { bleed(); addEventListener('resize', bleed); addEventListener('load', bleed); }
 if (calm) document.querySelectorAll('video.qcl').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
 function frame() {
 ticking = false;
