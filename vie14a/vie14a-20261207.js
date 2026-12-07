@@ -145,8 +145,9 @@ function setVw() { root.style.setProperty('--vw', document.documentElement.clien
 setVw(); addEventListener('resize', setVw);
 var vr = document.querySelector('.vh ') || document.body, siteTop = -1;
 function probeTop() {
-var t = 0, el = document.elementFromPoint(6, 4);
-if (el && !vr.contains(el)) {
+var t = 0, el = null, els = document.elementsFromPoint ? document.elementsFromPoint(6, 4) : [document.elementFromPoint(6, 4)];
+for (var i = 0; i < els.length; i++) { if (els[i] && !vr.contains(els[i]) && !(window.__vq && window.__vq.contains(els[i]))) { el = els[i]; break; } }
+if (el) {
 while (el && el !== document.body && el !== document.documentElement) {
 var ps = getComputedStyle(el).position;
 if (ps == 'fixed' || ps == 'sticky') t = Math.max(t, Math.round(el.getBoundingClientRect().bottom));
@@ -167,7 +168,7 @@ qk.innerHTML = '<button type="button" class="qbo" aria-label="聯絡我們與快
 + TEL.map(function (t) { return '<a href="tel:' + t[2] + '" aria-label="撥打' + t[0] + ' ' + t[1] + '">' + t[0] + '</a>'; }).join('')
 + '<button type="button" data-q="s" aria-label="分享此頁">分享</button><a href="/TRAVEL/favourites.html">最愛</a><a href="/TRAVEL/planning.html">客製</a>'
 + '<button type="button" data-q="u" aria-label="回到頂部">頂部</button>';
-vr.appendChild(qk);
+vr.appendChild(qk); window.__vq = qk;
 var qt = qk.querySelector('.qbo'), qm, hv = matchMedia('(hover:hover) and (pointer:fine)');
 function qo(o) { qk.classList.toggle('is-open', o); qt.setAttribute('aria-expanded', o ? 'true' : 'false'); }
 qt.addEventListener('click', function () { qo(hv.matches || !qk.classList.contains('is-open')); });
