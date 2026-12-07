@@ -4,7 +4,7 @@ var root = document.documentElement;
 root.classList.add('js');
 var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (calm) root.classList.add('is-calm');
-var b = document.querySelector('.qaa');
+var b = document.querySelector('.qab');
 var v = b && document.getElementById(b.dataset.video);
 function setBtn(p) { b.textContent = p ? '播放影片' : '暫停影片'; b.setAttribute('aria-pressed', p ? 'true' : 'false'); }
 if (v && v.dataset.vimeo) {
@@ -24,7 +24,7 @@ var list = rail.querySelector('[role=tablist]');
 var panels = rail.querySelectorAll('.qf');
 panels.forEach(function (p, i) {
 var t = document.createElement('button');
-t.type = 'button'; t.className = 'qad'; t.setAttribute('role', 'tab');
+t.type = 'button'; t.className = 'qae'; t.setAttribute('role', 'tab');
 t.id = 'vh-tab-' + r + '-' + i; p.id = 'vh-panel-' + r + '-' + i;
 t.setAttribute('aria-controls', p.id); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id);
 t.textContent = p.dataset.name;
@@ -44,7 +44,7 @@ p.setAttribute('aria-hidden', on ? 'false' : 'true');
 }
 pick(0);
 });
-var f = document.querySelector('.qat');
+var f = document.querySelector('.qau');
 if (f) f.addEventListener('click', function () {
 var box = document.createElement('div');
 box.className = 'qb'; box.style.aspectRatio = '16 / 9';
@@ -63,7 +63,7 @@ box.appendChild(vid); f.replaceWith(box); vid.focus();
 });
 var notes = document.querySelectorAll('.qm a');
 var secs = [].map.call(notes, function (n) { return document.getElementById(n.dataset.sec); });
-var head = document.querySelector('.qbm');
+var head = document.querySelector('.qbn');
 var xs = [].map.call(notes, function (n) { return parseFloat(n.style.getPropertyValue('--x')) / 100; });
 function markStaff() {
 var mid = innerHeight * 0.35, on = -1;
@@ -85,7 +85,7 @@ n.classList.toggle('is-past', i < on);
 if (i === on) n.setAttribute('aria-current', 'location'); else n.removeAttribute('aria-current');
 });
 }
-var prints = document.querySelectorAll('.qa, .qae figure, .qn figure');
+var prints = document.querySelectorAll('.qa, .qaf figure, .qo figure');
 if (!calm && 'IntersectionObserver' in window) {
 root.classList.add('is-rise');
 var io = new IntersectionObserver(function (es) {
@@ -93,11 +93,11 @@ es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'
 }, { rootMargin: '0px 0px -8% 0px' });
 prints.forEach(function (p) { io.observe(p); });
 }
-var stage = document.querySelector('.qx');
-var mats = document.querySelectorAll('.qb:not(.qbx) > img');
+var stage = document.querySelector('.qy');
+var mats = document.querySelectorAll('.qb:not(.qbz) > img');
 var details = document.querySelectorAll('.qd');
 var ticking = false;
-var seals = [].slice.call(document.querySelectorAll('.qp img'));
+var seals = [].slice.call(document.querySelectorAll('.qq img'));
 function prepPrint() {
 document.querySelectorAll('.vh details').forEach(function (d) { d.open = true; });
 document.querySelectorAll('.vh img[loading]').forEach(function (i) { i.loading = 'eager'; });
@@ -109,7 +109,7 @@ function bleed() {
 hangs.forEach(function (h) { var l = h.getBoundingClientRect().left; h.style.setProperty('--bleed', Math.max(0, Math.round(l)) + 'px'); });
 }
 if (hangs.length) { bleed(); addEventListener('resize', bleed); addEventListener('load', bleed); }
-if (calm) document.querySelectorAll('video.qcl').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+if (calm) document.querySelectorAll('video.qco').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
 function frame() {
 ticking = false;
 var vh = innerHeight;
@@ -138,9 +138,49 @@ d.style.transform = 'rotate(' + (k * -24).toFixed(1) + 'deg) scale(1.08)';
 });
 markStaff();
 }
-var bar = document.querySelector('.qas');
+var bar = document.querySelector('.qao');
 function setBar() { if (bar) root.style.setProperty('--bar-h', bar.offsetHeight + 'px'); }
 setBar(); addEventListener('resize', setBar);
+function setVw() { root.style.setProperty('--vw', document.documentElement.clientWidth + 'px'); }
+setVw(); addEventListener('resize', setVw);
+var vr = document.querySelector('.vh ') || document.body, siteTop = -1;
+function probeTop() {
+var t = 0, el = document.elementFromPoint(6, 4);
+if (el && !vr.contains(el)) {
+while (el && el !== document.body && el !== document.documentElement) {
+var ps = getComputedStyle(el).position;
+if (ps == 'fixed' || ps == 'sticky') t = Math.max(t, Math.round(el.getBoundingClientRect().bottom));
+el = el.parentElement;
+}
+}
+if (t > innerHeight / 3) t = 0;
+if (t !== siteTop) { siteTop = t; root.style.setProperty('--site-top', t + 'px'); }
+}
+var pt = 0;
+probeTop(); addEventListener('load', probeTop); addEventListener('resize', probeTop);
+addEventListener('scroll', function () { if (!pt) pt = requestAnimationFrame(function () { pt = 0; probeTop(); }); }, { passive: true });
+var TEL = [['台北', '02-7741-5198', '+886277415198'], ['台中', '04-3509-3955', '+886435093955'], ['高雄', '07-9735-398', '+88679735398']];
+var qk = document.createElement('nav');
+qk.className = 'qn'; qk.setAttribute('aria-label', '快速聯絡與工具');
+qk.innerHTML = '<button type="button" class="qbo" aria-label="聯絡我們與快速工具" aria-expanded="false">聯絡</button>'
++ '<a class="qcn" href="https://lin.ee/VmT3y1Bv" target="_blank" rel="noopener noreferrer" aria-label="用 LINE 諮詢">LINE</a>'
++ TEL.map(function (t) { return '<a href="tel:' + t[2] + '" aria-label="撥打' + t[0] + ' ' + t[1] + '">' + t[0] + '</a>'; }).join('')
++ '<button type="button" data-q="s" aria-label="分享此頁">分享</button><a href="/TRAVEL/favourites.html">最愛</a><a href="/TRAVEL/planning.html">客製</a>'
++ '<button type="button" data-q="u" aria-label="回到頂部">頂部</button>';
+vr.appendChild(qk);
+var qt = qk.querySelector('.qbo'), qm, hv = matchMedia('(hover:hover) and (pointer:fine)');
+function qo(o) { qk.classList.toggle('is-open', o); qt.setAttribute('aria-expanded', o ? 'true' : 'false'); }
+qt.addEventListener('click', function () { qo(hv.matches || !qk.classList.contains('is-open')); });
+qk.addEventListener('mouseenter', function () { if (hv.matches) { clearTimeout(qm); qo(true); } });
+qk.addEventListener('mouseleave', function () { if (hv.matches) qm = setTimeout(function () { qo(false); }, 350); });
+document.addEventListener('click', function (e) { if (!qk.contains(e.target)) qo(false); });
+document.addEventListener('keydown', function (e) { if (e.key == 'Escape') qo(false); });
+qk.querySelector('[data-q="s"]').addEventListener('click', function () {
+qo(false); var u = location.href;
+if (navigator.share) navigator.share({ title: document.title, url: u }).catch(function () {});
+else { if (navigator.clipboard) navigator.clipboard.writeText(u); prompt('此頁連結', u); }
+});
+qk.querySelector('[data-q="u"]').addEventListener('click', function () { qo(false); scrollTo({ top: 0, behavior: 'smooth' }); });
 function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }
 addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', onScroll);
@@ -156,21 +196,21 @@ function boot() {
 var L = window.L; if (!L || map) return;
 map = L.map(el, { zoomSnap: 0.25, scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: !L.Browser.mobile });
 map.attributionControl.setPrefix(false);
-var esri = function () { return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, className: 'qcc', attribution: '地圖 &copy; Esri 與資料提供者、<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者' }); };
+var esri = function () { return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, className: 'qce', attribution: '地圖 &copy; Esri 與資料提供者、<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者' }); };
 var tiles, bad = 0;
 if (location.protocol === 'file:') { tiles = esri().addTo(map); }
 else {
-tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'qcc', attribution: '地圖資料 &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者' }).addTo(map);
+tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'qce', attribution: '地圖資料 &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者' }).addTo(map);
 tiles.on('tileerror', function () { if (++bad === 3) { map.removeLayer(tiles); tiles = esri().addTo(map); } });
 }
 var line = stops.map(function (s) { return [s[1], s[2]]; }); line.push(line[0]);
-L.polyline(line, { className: 'qci', weight: 4, opacity: 0.9, dashArray: '1 9', lineCap: 'round' }).addTo(map);
+L.polyline(line, { className: 'qck', weight: 4, opacity: 0.9, dashArray: '1 9', lineCap: 'round' }).addTo(map);
 stops.forEach(function (s, i) {
-var icon = L.divIcon({ className: 'qaz' + (i === 0 ? ' is-home' : ''), iconSize: [52, 52], iconAnchor: [26, 26], popupAnchor: [0, -26],
-html: '<span class="qbf" style="background-image:url(' + s[3] + ')"></span><b>' + (i + 1) + '</b>' });
+var icon = L.divIcon({ className: 'qba' + (i === 0 ? ' is-home' : ''), iconSize: [52, 52], iconAnchor: [26, 26], popupAnchor: [0, -26],
+html: '<span class="qbh" style="background-image:url(' + s[3] + ')"></span><b>' + (i + 1) + '</b>' });
 var m = L.marker([s[1], s[2]], { icon: icon, title: (i + 1) + ' ' + s[0], keyboard: true, riseOnHover: true }).addTo(map);
 m.bindTooltip((i + 1) + '　' + s[0], { direction: 'top', offset: [0, -28] });
-m.bindPopup('<img class="qcg" src="' + s[3] + '" alt=""><b class="qch">' + (i + 1) + '　' + s[0] + (i === 0 ? '（出發與返程）' : '') + '</b>');
+m.bindPopup('<img class="qci" src="' + s[3] + '" alt=""><b class="qcj">' + (i + 1) + '　' + s[0] + (i === 0 ? '（出發與返程）' : '') + '</b>');
 markers.push(m);
 });
 var fit = function () { map.invalidateSize(); map.fitBounds(L.latLngBounds(line), { padding: [40, 40] }); };
@@ -178,7 +218,7 @@ fit(); setTimeout(fit, 300);
 map.on('click', function () { map.scrollWheelZoom.enable(); });
 el.addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
 }
-document.querySelectorAll('.qr button').forEach(function (b) {
+document.querySelectorAll('.qs button').forEach(function (b) {
 b.addEventListener('click', function () {
 if (!map) return; var i = +b.dataset.stop, s = stops[i];
 map.flyTo([s[1], s[2]], 11, { duration: 0.8 }); markers[i].openPopup();
@@ -198,7 +238,7 @@ io.observe(el);
 ;
 (function () {
 var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var boxes = [].slice.call(document.querySelectorAll('.qag[data-vimeo]'));
+var boxes = [].slice.call(document.querySelectorAll('.qah[data-vimeo]'));
 if (calm || !boxes.length) return;
 function mount(box) {
 if (box.querySelector('iframe')) return;
