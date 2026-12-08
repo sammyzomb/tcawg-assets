@@ -138,7 +138,7 @@ d.style.transform = 'rotate(' + (k * -24).toFixed(1) + 'deg) scale(1.08)';
 });
 markStaff();
 }
-var bar = document.querySelector('.qao');
+var bar = document.querySelector('.qai');
 function setBar() { if (bar) root.style.setProperty('--bar-h', bar.offsetHeight + 'px'); }
 setBar(); addEventListener('resize', setBar);
 function setVw() { root.style.setProperty('--vw', document.documentElement.clientWidth + 'px'); }
@@ -155,6 +155,7 @@ el = el.parentElement;
 }
 }
 if (t > innerHeight / 3) t = 0;
+if (matchMedia('(max-width: 820px)').matches && t < siteTop) return;
 if (t !== siteTop) { siteTop = t; root.style.setProperty('--site-top', t + 'px'); }
 }
 var pt = 0;
