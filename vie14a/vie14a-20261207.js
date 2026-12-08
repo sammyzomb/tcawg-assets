@@ -24,7 +24,7 @@ var list = rail.querySelector('[role=tablist]');
 var panels = rail.querySelectorAll('.qf');
 panels.forEach(function (p, i) {
 var t = document.createElement('button');
-t.type = 'button'; t.className = 'qae'; t.setAttribute('role', 'tab');
+t.type = 'button'; t.className = 'qaf'; t.setAttribute('role', 'tab');
 t.id = 'vh-tab-' + r + '-' + i; p.id = 'vh-panel-' + r + '-' + i;
 t.setAttribute('aria-controls', p.id); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id);
 t.textContent = p.dataset.name;
@@ -85,7 +85,7 @@ n.classList.toggle('is-past', i < on);
 if (i === on) n.setAttribute('aria-current', 'location'); else n.removeAttribute('aria-current');
 });
 }
-var prints = document.querySelectorAll('.qa, .qaf figure, .qo figure');
+var prints = document.querySelectorAll('.qa, .qag figure, .qo figure');
 if (!calm && 'IntersectionObserver' in window) {
 root.classList.add('is-rise');
 var io = new IntersectionObserver(function (es) {
@@ -97,7 +97,7 @@ var stage = document.querySelector('.qy');
 var mats = document.querySelectorAll('.qb:not(.qbz) > img');
 var details = document.querySelectorAll('.qd');
 var ticking = false;
-var seals = [].slice.call(document.querySelectorAll('.qq img'));
+var seals = [].slice.call(document.querySelectorAll('.qp img'));
 function prepPrint() {
 document.querySelectorAll('.vh details').forEach(function (d) { d.open = true; });
 document.querySelectorAll('.vh img[loading]').forEach(function (i) { i.loading = 'eager'; });
@@ -198,11 +198,11 @@ function boot() {
 var L = window.L; if (!L || map) return;
 map = L.map(el, { zoomSnap: 0.25, scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: !L.Browser.mobile });
 map.attributionControl.setPrefix(false);
-var esri = function () { return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, className: 'qce', attribution: '地圖 &copy; Esri 與資料提供者、<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者' }); };
+var esri = function () { return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, className: 'qcf', attribution: '地圖 &copy; Esri 與資料提供者、<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者' }); };
 var tiles, bad = 0;
 if (location.protocol === 'file:') { tiles = esri().addTo(map); }
 else {
-tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'qce', attribution: '地圖資料 &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者' }).addTo(map);
+tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'qcf', attribution: '地圖資料 &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者' }).addTo(map);
 tiles.on('tileerror', function () { if (++bad === 3) { map.removeLayer(tiles); tiles = esri().addTo(map); } });
 }
 var line = stops.map(function (s) { return [s[1], s[2]]; }); line.push(line[0]);
@@ -212,7 +212,7 @@ var icon = L.divIcon({ className: 'qba' + (i === 0 ? ' is-home' : ''), iconSize:
 html: '<span class="qbh" style="background-image:url(' + s[3] + ')"></span><b>' + (i + 1) + '</b>' });
 var m = L.marker([s[1], s[2]], { icon: icon, title: (i + 1) + ' ' + s[0], keyboard: true, riseOnHover: true }).addTo(map);
 m.bindTooltip((i + 1) + '　' + s[0], { direction: 'top', offset: [0, -28] });
-m.bindPopup('<img class="qci" src="' + s[3] + '" alt=""><b class="qcj">' + (i + 1) + '　' + s[0] + (i === 0 ? '（出發與返程）' : '') + '</b>');
+m.bindPopup('<img class="qce" src="' + s[3] + '" alt=""><b class="qcj">' + (i + 1) + '　' + s[0] + (i === 0 ? '（出發與返程）' : '') + '</b>');
 markers.push(m);
 });
 var fit = function () { map.invalidateSize(); map.fitBounds(L.latLngBounds(line), { padding: [40, 40] }); };
@@ -220,7 +220,7 @@ fit(); setTimeout(fit, 300);
 map.on('click', function () { map.scrollWheelZoom.enable(); });
 el.addEventListener('mouseleave', function () { map.scrollWheelZoom.disable(); });
 }
-document.querySelectorAll('.qs button').forEach(function (b) {
+document.querySelectorAll('.qr button').forEach(function (b) {
 b.addEventListener('click', function () {
 if (!map) return; var i = +b.dataset.stop, s = stops[i];
 map.flyTo([s[1], s[2]], 11, { duration: 0.8 }); markers[i].openPopup();
@@ -240,7 +240,7 @@ io.observe(el);
 ;
 (function () {
 var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var boxes = [].slice.call(document.querySelectorAll('.qah[data-vimeo]'));
+var boxes = [].slice.call(document.querySelectorAll('.qae[data-vimeo]'));
 if (calm || !boxes.length) return;
 function mount(box) {
 if (box.querySelector('iframe')) return;
