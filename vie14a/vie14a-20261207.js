@@ -109,7 +109,7 @@ function bleed() {
 hangs.forEach(function (h) { var l = h.getBoundingClientRect().left; h.style.setProperty('--bleed', Math.max(0, Math.round(l)) + 'px'); });
 }
 if (hangs.length) { bleed(); addEventListener('resize', bleed); addEventListener('load', bleed); }
-if (calm) document.querySelectorAll('video.qcq').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+if (calm) document.querySelectorAll('video.qcr').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
 function frame() {
 ticking = false;
 var vh = innerHeight;
@@ -138,7 +138,7 @@ d.style.transform = 'rotate(' + (k * -24).toFixed(1) + 'deg) scale(1.08)';
 });
 markStaff();
 }
-var bar = document.querySelector('.qai');
+var bar = document.querySelector('.qaj');
 function setBar() { if (bar) root.style.setProperty('--bar-h', bar.offsetHeight + 'px'); }
 setBar(); addEventListener('resize', setBar);
 function setVw() { root.style.setProperty('--vw', document.documentElement.clientWidth + 'px'); }
