@@ -109,7 +109,7 @@ function bleed() {
 hangs.forEach(function (h) { var l = h.getBoundingClientRect().left; h.style.setProperty('--bleed', Math.max(0, Math.round(l)) + 'px'); });
 }
 if (hangs.length) { bleed(); addEventListener('resize', bleed); addEventListener('load', bleed); }
-if (calm) document.querySelectorAll('video.qco').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
+if (calm) document.querySelectorAll('video.qcq').forEach(function (v) { v.removeAttribute('autoplay'); v.pause(); });
 function frame() {
 ticking = false;
 var vh = innerHeight;
@@ -165,7 +165,7 @@ var TEL = [['台北', '02-7741-5198', '+886277415198'], ['台中', '04-3509-3955
 var qk = document.createElement('nav');
 qk.className = 'qn'; qk.setAttribute('aria-label', '快速聯絡與工具');
 qk.innerHTML = '<button type="button" class="qbo" aria-label="聯絡我們與快速工具" aria-expanded="false">聯絡</button>'
-+ '<a class="qcn" href="https://lin.ee/VmT3y1Bv" target="_blank" rel="noopener noreferrer" aria-label="用 LINE 諮詢">LINE</a>'
++ '<a class="qcp" href="https://lin.ee/VmT3y1Bv" target="_blank" rel="noopener noreferrer" aria-label="用 LINE 諮詢">LINE</a>'
 + TEL.map(function (t) { return '<a href="tel:' + t[2] + '" aria-label="撥打' + t[0] + ' ' + t[1] + '">' + t[0] + '</a>'; }).join('')
 + '<button type="button" data-q="s" aria-label="分享此頁">分享</button><a href="/TRAVEL/favourites.html">最愛</a><a href="/TRAVEL/planning.html">客製</a>'
 + '<button type="button" data-q="u" aria-label="回到頂部">頂部</button>';
@@ -198,21 +198,21 @@ function boot() {
 var L = window.L; if (!L || map) return;
 map = L.map(el, { zoomSnap: 0.25, scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: !L.Browser.mobile });
 map.attributionControl.setPrefix(false);
-var esri = function () { return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, className: 'qcf', attribution: '地圖 &copy; Esri 與資料提供者、<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者' }); };
+var esri = function () { return L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 18, className: 'qch', attribution: '地圖 &copy; Esri 與資料提供者、<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者' }); };
 var tiles, bad = 0;
 if (location.protocol === 'file:') { tiles = esri().addTo(map); }
 else {
-tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'qcf', attribution: '地圖資料 &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者' }).addTo(map);
+tiles = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 18, className: 'qch', attribution: '地圖資料 &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 貢獻者' }).addTo(map);
 tiles.on('tileerror', function () { if (++bad === 3) { map.removeLayer(tiles); tiles = esri().addTo(map); } });
 }
 var line = stops.map(function (s) { return [s[1], s[2]]; }); line.push(line[0]);
-L.polyline(line, { className: 'qck', weight: 4, opacity: 0.9, dashArray: '1 9', lineCap: 'round' }).addTo(map);
+L.polyline(line, { className: 'qcm', weight: 4, opacity: 0.9, dashArray: '1 9', lineCap: 'round' }).addTo(map);
 stops.forEach(function (s, i) {
 var icon = L.divIcon({ className: 'qba' + (i === 0 ? ' is-home' : ''), iconSize: [52, 52], iconAnchor: [26, 26], popupAnchor: [0, -26],
 html: '<span class="qbh" style="background-image:url(' + s[3] + ')"></span><b>' + (i + 1) + '</b>' });
 var m = L.marker([s[1], s[2]], { icon: icon, title: (i + 1) + ' ' + s[0], keyboard: true, riseOnHover: true }).addTo(map);
 m.bindTooltip((i + 1) + '　' + s[0], { direction: 'top', offset: [0, -28] });
-m.bindPopup('<img class="qce" src="' + s[3] + '" alt=""><b class="qcj">' + (i + 1) + '　' + s[0] + (i === 0 ? '（出發與返程）' : '') + '</b>');
+m.bindPopup('<img class="qcg" src="' + s[3] + '" alt=""><b class="qcl">' + (i + 1) + '　' + s[0] + (i === 0 ? '（出發與返程）' : '') + '</b>');
 markers.push(m);
 });
 var fit = function () { map.invalidateSize(); map.fitBounds(L.latLngBounds(line), { padding: [40, 40] }); };
