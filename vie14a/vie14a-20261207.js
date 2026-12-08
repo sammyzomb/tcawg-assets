@@ -4,7 +4,7 @@ var root = document.documentElement;
 root.classList.add('js');
 var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (calm) root.classList.add('is-calm');
-var b = document.querySelector('.qab');
+var b = document.querySelector('.qac');
 var v = b && document.getElementById(b.dataset.video);
 function setBtn(p) { b.textContent = p ? '播放影片' : '暫停影片'; b.setAttribute('aria-pressed', p ? 'true' : 'false'); }
 if (v && v.dataset.vimeo) {
@@ -24,7 +24,7 @@ var list = rail.querySelector('[role=tablist]');
 var panels = rail.querySelectorAll('.qf');
 panels.forEach(function (p, i) {
 var t = document.createElement('button');
-t.type = 'button'; t.className = 'qaf'; t.setAttribute('role', 'tab');
+t.type = 'button'; t.className = 'qag'; t.setAttribute('role', 'tab');
 t.id = 'vh-tab-' + r + '-' + i; p.id = 'vh-panel-' + r + '-' + i;
 t.setAttribute('aria-controls', p.id); p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', t.id);
 t.textContent = p.dataset.name;
@@ -85,7 +85,7 @@ n.classList.toggle('is-past', i < on);
 if (i === on) n.setAttribute('aria-current', 'location'); else n.removeAttribute('aria-current');
 });
 }
-var prints = document.querySelectorAll('.qa, .qag figure, .qo figure');
+var prints = document.querySelectorAll('.qa, .qah figure, .qo figure');
 if (!calm && 'IntersectionObserver' in window) {
 root.classList.add('is-rise');
 var io = new IntersectionObserver(function (es) {
@@ -93,7 +93,7 @@ es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'
 }, { rootMargin: '0px 0px -8% 0px' });
 prints.forEach(function (p) { io.observe(p); });
 }
-var stage = document.querySelector('.qy');
+var stage = document.querySelector('.qz');
 var mats = document.querySelectorAll('.qb:not(.qbz) > img');
 var details = document.querySelectorAll('.qd');
 var ticking = false;
@@ -240,7 +240,7 @@ io.observe(el);
 ;
 (function () {
 var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var boxes = [].slice.call(document.querySelectorAll('.qae[data-vimeo]'));
+var boxes = [].slice.call(document.querySelectorAll('.qaf[data-vimeo]'));
 if (calm || !boxes.length) return;
 function mount(box) {
 if (box.querySelector('iframe')) return;
