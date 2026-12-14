@@ -24,7 +24,8 @@ nums=QA(".yvr-stat b[data-n]");
 function count(b){var n=+b.getAttribute("data-n"),t0=0,tx=b.firstChild;if(reduce){return}tx.nodeValue="0";function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/700);tx.nodeValue=Math.round(n*k);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
 var vs=QA("video").map(function(v){
 v.muted=v.loop=v.playsInline=true;v.preload="none";
-var b=v.parentNode;
+var b=v.parentNode,po=v.getAttribute("poster"),pi;
+if(po){pi=document.createElement("img");pi.className="yvr-pi";pi.alt=v.getAttribute("aria-label")||"";pi.src=po;b.appendChild(pi)}
 return{v:v,b:b,id:v.getAttribute("data-vm"),src:v.getAttribute("src"),ar:b.classList.contains("yvr-v--916")?9/16:16/9,f:null}});
 function fit(o){var w=o.b.offsetWidth,h=o.b.offsetHeight,W=Math.max(w,h*o.ar),H=W/o.ar,s=o.f.style;s.width=W+"px";s.height=H+"px";s.left=w/2+"px";s.top=h/2+"px"}
 function tick(){
