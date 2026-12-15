@@ -25,7 +25,7 @@ function count(b){var n=+b.getAttribute("data-n"),t0=0,tx=b.firstChild;if(reduce
 var vs=QA("video").map(function(v){
 v.muted=v.loop=v.playsInline=true;v.preload="none";
 var b=v.parentNode,po=v.getAttribute("poster"),pi;
-if(po){pi=document.createElement("img");pi.className="yvr-pi";pi.alt=v.getAttribute("aria-label")||"";pi.src=po;b.appendChild(pi)}
+if(po&&b.parentNode.className==="yvr-hero"){pi=document.createElement("img");pi.className="yvr-pi";pi.alt=v.getAttribute("aria-label")||"";pi.src=po;b.appendChild(pi)}
 return{v:v,b:b,id:v.getAttribute("data-vm"),src:v.getAttribute("src"),ar:b.classList.contains("yvr-v--916")?9/16:16/9,f:null}});
 function fit(o){var w=o.b.offsetWidth,h=o.b.offsetHeight,W=Math.max(w,h*o.ar),H=W/o.ar,s=o.f.style;s.width=W+"px";s.height=H+"px";s.left=w/2+"px";s.top=h/2+"px"}
 function tick(){
@@ -72,7 +72,9 @@ function ra(w){clearTimeout(rt);if(reduce)return;rt=setTimeout(function(){rp=ree
 if(rn&&rf.length){rn.children[0].onclick=function(){rx();rg(-1);ra(3000)};rn.children[1].onclick=function(){rx();rg(1);ra(3000)};reel.onmouseenter=reel.ontouchstart=rx;reel.onmouseleave=function(){ra(600)};reel.ontouchend=function(){ra(3000)};requestAnimationFrame(rs);ra()}
 QA(".yvr-yt").forEach(function(y){var id=y.getAttribute("data-yt");y.style.backgroundImage="url(https://i.ytimg.com/vi/"+id+"/hqdefault.jpg)";y.firstChild.onclick=function(){y.innerHTML='<iframe src="https://www.youtube.com/embed/'+id+'?autoplay=1" title="YouTube 影片" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe>'}});
 R.addEventListener("contextmenu",function(e){if(e.target.tagName=="IMG")e.preventDefault()});R.addEventListener("dragstart",function(e){if(e.target.tagName=="IMG")e.preventDefault()});
-addEventListener("beforeprint",function(){QA("img").forEach(function(i){i.loading="eager"});QA("video").forEach(function(v){if(!v.ps&&v.poster){v.ps=1;var i=new Image;i.className="yvr-pi";i.alt="";i.src=v.poster;v.parentNode.appendChild(i)}})});
+addEventListener("beforeprint",function(){QA("img").forEach(function(i){i.loading="eager"})});
+function pre(){var c=navigator.connection;if(innerWidth<1024||c&&c.saveData)return;setTimeout(function(){QA("img").forEach(function(i,n){setTimeout(function(){i.loading="eager"},n*150)})},5000)}
+if(document.readyState==="complete")pre();else addEventListener("load",pre);
 var ld=document.createElement("script");ld.type="application/ld+json";ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"TouristTrip","name":"加拿大 黃刀北極光 洛磯山脈 八百里楓紅 尼加拉瀑布 魁北克 14日","description":"由西岸往東岸橫越加拿大的 14 天團體行程：黃刀鎮兩晚極光追獵，洛磯山脈班夫、幽鶴兩座國家公園與硫磺山纜車、露易絲湖、翡翠湖，尼加拉瀑布遊船與千島群島遊船，秋季走楓葉大道與聖安妮峽谷，拜訪傳統楓糖屋，遊覽渥太華、魁北克古城與蒙特婁。","touristType":["極光","自然風景","賞楓"],"itinerary":{"@type":"ItemList","itemListElement":stops.map(function(s,i){var h=s.querySelector("h3");return{"@type":"ListItem",position:i+1,name:h.firstChild.textContent+" "+h.querySelector("i").textContent}})},"provider":{"@type":"TravelAgency","name":"航向世界旅遊","legalName":"鄉野旅行社","url":"https://www.tcawg.com/","telephone":"+886-2-7741-5198"}});document.head.appendChild(ld);
 tick();addEventListener("load",tick);
 setInterval(tick,1500);
