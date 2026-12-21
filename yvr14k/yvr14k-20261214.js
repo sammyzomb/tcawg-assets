@@ -32,7 +32,7 @@ var HE=Q(".yvr-hero"),hvo=HE&&vs.filter(function(o){return o.b.parentNode===HE})
 var SK=T0&&HE.offsetWidth/HE.offsetHeight<1.25?+hvo.v.getAttribute("data-t1"):0;
 if(SK){T0=0;hvo.v.setAttribute("poster",hvo.v.getAttribute("data-pp"));hvo.v.addEventListener("timeupdate",function(){if(hvo.v.currentTime<SK-.1)hvo.v.currentTime=SK})}
 function ht(t){hok=1;HE.classList.toggle("yvr-hero--w",t<T0)}
-function hfb(f){setTimeout(function(){if(hvo.f===f&&!f.classList.contains("on")){f.classList.add("on");HE.classList.remove("yvr-hero--w")}},8000)}
+function hfb(f){setTimeout(function(){if(hvo.f===f&&!f.classList.contains("on")){hvo.v.setAttribute("poster",hvo.v.getAttribute("data-pp"));f.classList.add("on");HE.classList.remove("yvr-hero--w")}},8000)}
 if(HT&&(hvo.id||hvo.src)&&!reduce){if(T0)HE.classList.add("yvr-hero--w");if(hvo.src&&T0)setTimeout(function(){if(!hok)HE.classList.remove("yvr-hero--w")},8000);
 hvo.v.addEventListener("timeupdate",function(){ht(hvo.v.currentTime)});
 addEventListener("message",function(e){if(e.origin!=="https://player.vimeo.com"||!hvo.f||e.source!==hvo.f.contentWindow)return;var d=e.data;try{if(typeof d==="string")d=JSON.parse(d)}catch(x){return}
