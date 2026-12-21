@@ -25,8 +25,15 @@ function count(b){var n=+b.getAttribute("data-n"),t0=0,tx=b.firstChild;if(reduce
 var vs=QA("video").map(function(v){
 v.muted=v.loop=v.playsInline=true;v.preload="none";
 var b=v.parentNode,po=v.getAttribute("poster"),pi;
-if(po&&b.parentNode.className==="yvr-hero"){pi=document.createElement("img");pi.className="yvr-pi";pi.alt=v.getAttribute("aria-label")||"";pi.src=po;b.appendChild(pi)}
+if(po&&b.parentNode.className==="yvr-hero"){pi=document.createElement("img");pi.className="yvr-pi";pi.alt=v.getAttribute("aria-label")||"";pi.src=v.getAttribute("data-pp")||po;b.appendChild(pi)}
 return{v:v,b:b,id:v.getAttribute("data-vm"),src:v.getAttribute("src"),ar:b.classList.contains("yvr-v--916")?9/16:16/9,f:null}});
+var HE=Q(".yvr-hero"),hvo=HE&&vs.filter(function(o){return o.b.parentNode===HE})[0],T0=hvo?+hvo.v.getAttribute("data-t0"):0,hok=0;
+function ht(t){hok=1;HE.classList.toggle("yvr-hero--w",t<T0)}
+if(T0&&(hvo.id||hvo.src)&&!reduce){HE.classList.add("yvr-hero--w");setTimeout(function(){if(!hok)HE.classList.remove("yvr-hero--w")},8000);
+hvo.v.addEventListener("timeupdate",function(){ht(hvo.v.currentTime)});
+addEventListener("message",function(e){if(e.origin!=="https://player.vimeo.com"||!hvo.f||e.source!==hvo.f.contentWindow)return;var d=e.data;try{if(typeof d==="string")d=JSON.parse(d)}catch(x){return}
+if(d.event==="ready")hvo.f.contentWindow.postMessage('{"method":"addEventListener","value":"playProgress"}',e.origin);
+if(d.event==="playProgress"&&d.data)ht(d.data.seconds)})}
 function fit(o){var w=o.b.offsetWidth,h=o.b.offsetHeight,W=Math.max(w,h*o.ar),H=W/o.ar,s=o.f.style;s.width=W+"px";s.height=H+"px";s.left=w/2+"px";s.top=h/2+"px"}
 function tick(){
 var h=innerHeight;
@@ -48,7 +55,7 @@ go.setAttribute("stroke-dashoffset",n<0?1:1-T)}
 vs.forEach(function(o){
 var r=G(o.b),on=r.bottom>-120&&r.top<h+120&&r.right>0&&r.left<innerWidth&&r.width>0;
 if(o.id){
-if(on&&!o.f){var f=document.createElement("iframe");f.className="yvr-vf";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.setAttribute("allow","autoplay");f.src="https://player.vimeo.com/video/"+o.id+"?background=1&autoplay=1&loop=1&muted=1&dnt=1";f.onload=function(){setTimeout(function(){f.classList.add("on")},800)};o.b.appendChild(f);o.f=f;fit(o)}
+if(on&&!o.f){var f=document.createElement("iframe");f.className="yvr-vf";f.tabIndex=-1;f.setAttribute("aria-hidden","true");f.setAttribute("allow","autoplay");f.src="https://player.vimeo.com/video/"+o.id+"?background=1&autoplay=1&loop=1&muted=1&dnt=1";f.onload=function(){if(o===hvo&&T0)f.contentWindow.postMessage('{"method":"addEventListener","value":"playProgress"}',"https://player.vimeo.com");setTimeout(function(){f.classList.add("on")},800)};o.b.appendChild(f);o.f=f;fit(o)}
 else if(!on&&o.f){o.b.removeChild(o.f);o.f=null}
 }else if(o.src){
 if(on&&o.v.paused){o.v.preload="auto";var p=o.v.play();p&&p.catch&&p.catch(function(){})}
