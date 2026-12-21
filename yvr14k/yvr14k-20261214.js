@@ -22,6 +22,7 @@ prog=Q(".yvr-prog"),
 stops=QA(".yvr-stop"),pts=QA(".yvr-map .pt"),go=Q(".yvr-map .go"),cur=-2,
 nums=QA(".yvr-stat b[data-n]");
 function count(b){var n=+b.getAttribute("data-n"),t0=0,tx=b.firstChild;if(reduce){return}tx.nodeValue="0";function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/700);tx.nodeValue=Math.round(n*k);if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+var sb=document.querySelector("#travelview .wrap>.top");if(sb)R.style.setProperty("--bar",sb.offsetHeight+"px");
 var vs=QA("video").map(function(v){
 v.muted=v.loop=v.playsInline=true;v.preload="none";
 var b=v.parentNode,po=v.getAttribute("poster"),pi;
